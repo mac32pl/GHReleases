@@ -5,6 +5,8 @@
 Pobieranie plików z zakładki Releases na GitHubie dla Windows 95, 98, Me, NT 4.0, 2000 i XP.
 Jeden plik `GHReleases.exe`, bez instalacji i bez dodatkowych DLL. Procesor: 486 lub nowszy.
 
+![Lista wydań na Windows 98](docs/screenshots/releases.png)
+
 1. Wklej link, np. `https://github.com/pbatard/rufus`, i kliknij **Wczytaj**.
    Działa też `uzytkownik/projekt` oraz link do konkretnego wydania (`/releases/tag/...`).
 2. Wybierz wydanie i plik, kliknij **Pobierz...**.
@@ -14,6 +16,10 @@ Interfejs jest polski na polskim Windows, w pozostałych angielski.
 
 Przerwane pobieranie wznawia się samo. Jeśli GitHub podaje sumę SHA-256, program sprawdza z nią
 pobrany plik.
+
+| Pobieranie | Gotowe, suma kontrolna zgodna |
+|---|---|
+| ![Pobieranie w toku](docs/screenshots/downloading.png) | ![Zakończone pobieranie](docs/screenshots/done.png) |
 
 ## SSL
 

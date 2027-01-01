@@ -5,6 +5,8 @@
 Downloads files from GitHub Releases on Windows 95, 98, Me, NT 4.0, 2000 and XP.
 A single `GHReleases.exe`, no installation and no extra DLLs. CPU: 486 or newer.
 
+![Release list on Windows 98](docs/screenshots/releases.png)
+
 1. Paste a link, e.g. `https://github.com/pbatard/rufus`, and click **Load**.
    `user/project` and links to a specific release (`/releases/tag/...`) work too.
 2. Select a release and a file, then click **Download...**.
@@ -14,6 +16,10 @@ The interface is in Polish on Polish Windows and in English everywhere else.
 
 Interrupted downloads resume automatically. When GitHub provides a SHA-256 checksum,
 the downloaded file is verified against it.
+
+| Downloading | Done, checksum verified |
+|---|---|
+| ![Download in progress](docs/screenshots/downloading.png) | ![Finished download](docs/screenshots/done.png) |
 
 ## SSL
 
