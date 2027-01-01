@@ -1,0 +1,8 @@
+/build/
+/GHReleases.exe
+/tests/flaky-tmp/
+*.ghpart
+/third_party/*.tar.gz
+# Niepotrzebne do kompilacji
+/third_party/bearssl-0.6/T0Comp.exe
+/third_party/bearssl-0.6/build/
