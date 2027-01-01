@@ -1,41 +1,46 @@
 # GHReleases
 
-Pobieranie plików z zakładki Releases na GitHubie dla Windows 95, 98, Me, NT 4.0, 2000 i XP.
-Jeden plik `GHReleases.exe`, bez instalacji i bez dodatkowych DLL. Procesor: 486 lub nowszy.
+**English** | [Polski](README.pl.md)
 
-1. Wklej link, np. `https://github.com/pbatard/rufus`, i kliknij **Wczytaj**.
-   Działa też `uzytkownik/projekt` oraz link do konkretnego wydania (`/releases/tag/...`).
-2. Wybierz wydanie i plik, kliknij **Pobierz...**.
+Downloads files from GitHub Releases on Windows 95, 98, Me, NT 4.0, 2000 and XP.
+A single `GHReleases.exe`, no installation and no extra DLLs. CPU: 486 or newer.
 
-Link można też podać jako parametr: `GHReleases.exe https://github.com/uzytkownik/projekt`.
-Interfejs jest polski na polskim Windows, w pozostałych angielski.
+1. Paste a link, e.g. `https://github.com/pbatard/rufus`, and click **Load**.
+   `user/project` and links to a specific release (`/releases/tag/...`) work too.
+2. Select a release and a file, then click **Download...**.
+
+You can also pass the link as an argument: `GHReleases.exe https://github.com/user/project`.
+The interface is in Polish on Polish Windows and in English everywhere else.
+
+Interrupted downloads resume automatically. When GitHub provides a SHA-256 checksum,
+the downloaded file is verified against it.
 
 ## SSL
 
-TLS 1.2 (BearSSL 0.6) jest wbudowany w program; systemowy SSL nie jest używany.
-Certyfikaty serwerów są sprawdzane, więc **data w komputerze musi być poprawna**.
+TLS 1.2 (BearSSL 0.6) is built into the program; the system's own SSL is not used.
+Server certificates are verified, so **the computer's date must be correct**.
 
-Gdyby GitHub przeszedł kiedyś do nieznanego urzędu certyfikacji, połóż obok EXE aktualny
-plik `cacert.pem` (np. z https://curl.se/docs/caextract.html). Zostanie dołączony do wbudowanej listy.
-Każdy certyfikat CA z tego pliku jest zaufany, więc bierz go tylko z pewnego źródła.
+If GitHub ever moves to an unknown certificate authority, put an up-to-date `cacert.pem`
+(e.g. from https://curl.se/docs/caextract.html) next to the EXE. It is added to the built-in list.
+Every CA certificate in that file is trusted, so only get it from a source you trust.
 
-## Ograniczenia
+## Limitations
 
-- tylko repozytoria publiczne; GitHub pozwala na 60 odczytów listy na godzinę z jednego adresu IP,
-- tylko IPv4, bez serwerów proxy,
-- FAT32 mieści pliki do 4 GB, FAT16 do 2 GB.
+- public repositories only; GitHub allows 60 release list requests per hour from one IP address,
+- IPv4 only, no proxy support,
+- FAT32 holds files up to 4 GB, FAT16 up to 2 GB.
 
-## Budowanie
+## Building
 
-Linux lub WSL z `i686-w64-mingw32-gcc`: `sh build.sh`.
-Test wznawiania pobierania (WSL): `python3 tests/flaky.py build/cli.exe`.
+Linux or WSL with `i686-w64-mingw32-gcc`: `sh build.sh`.
+Download resume test (WSL): `python3 tests/flaky.py build/cli.exe`.
 
-Na GitHubie program buduje akcja `Kompilacja`: gotowy EXE jest w jej artefaktach, a wypchnięcie
-tagu `v*` (np. `v1.0`) tworzy wydanie z plikiem EXE.
+On GitHub the program is built by the `Kompilacja` workflow: the EXE is in its artifacts, and pushing
+a `v*` tag (e.g. `v1.0`) creates a release with the EXE attached.
 
-Sprawdzony na Windows 98 SE (486 DX2, 86Box) i Windows 11.
+Tested on Windows 98 SE (486 DX2, 86Box) and Windows 11. The other systems listed above have not been tested yet.
 
-## Licencja
+## License
 
-MIT ([LICENSE](LICENSE)). Zawiera BearSSL, Copyright (c) 2016 Thomas Pornin, także na licencji MIT
+MIT ([LICENSE](LICENSE)). Includes BearSSL, Copyright (c) 2016 Thomas Pornin, also under the MIT license
 (`third_party/bearssl-0.6/LICENSE.txt`).
